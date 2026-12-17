@@ -1,0 +1,49 @@
+# Dependencies (any depth)
+**/node_modules/
+**/.pnp
+**/.pnp.js
+**/.yarn/cache
+**/.yarn/install-state.gz
+
+# Environment / secrets (any depth)
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.sample
+**/*.pem
+**/*.key
+**/*.crt
+**/*.p12
+**/*.pfx
+**/*.jks
+**/id_rsa*
+**/id_ed25519*
+**/secrets.json
+**/credentials.json
+**/service-account*.json
+**/.npmrc
+**/.claude/settings.local.json
+
+# Logs
+**/logs/
+**/*.log
+**/npm-debug.log*
+**/yarn-debug.log*
+**/yarn-error.log*
+**/pnpm-debug.log*
+
+# Build output
+**/dist/
+**/build/
+**/coverage/
+**/.cache/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Prisma generated client
+**/src/generated/

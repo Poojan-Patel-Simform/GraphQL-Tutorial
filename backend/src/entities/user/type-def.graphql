@@ -1,0 +1,35 @@
+enum UserRole {
+  ADMIN
+  USER
+}
+
+type User {
+  id: ID!
+  name: String!
+  email: String!
+  role: UserRole!
+  appliedJobs: [Job!]!
+  ownedJobs: [Job!]!
+}
+
+type RegisterInput {
+  name: String!
+  password: String!
+  email: String!
+  role: UserRole!
+}
+
+type LoginInput {
+  email: String!
+  password: String!
+}
+
+type Query {
+  me: User
+}
+
+type Mutation {
+  register(input: RegisterInput!): User!
+  login(input: LoginInput!): User!
+  logout: Boolean!
+}
