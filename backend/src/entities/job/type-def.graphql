@@ -18,11 +18,15 @@ type Job {
   isApplied: Boolean!
 }
 
-type SearchJobsInput {
-  query: String!
+input SearchJobsInput {
+  title: String
+  company: String
+  location: String
+  type: JobType
+  salary: Int
 }
 
-type CreateJobInput {
+input CreateJobInput {
   title: String!
   location: String!
   description: String!
@@ -30,17 +34,18 @@ type CreateJobInput {
   remote: Boolean!
   salary: Int!
   companyName: String!
+  companyId: String
 }
 
-type DeleteJobInput {
+input DeleteJobInput {
   id: ID!
 }
 
-type ApplyForJobInput {
+input ApplyForJobInput {
   id: ID!
 }
 
-type CancelJobApplicationInput {
+input CancelJobApplicationInput {
   id: ID!
 }
 
@@ -50,7 +55,7 @@ type Query {
 
 type Mutation {
   createJob(input: CreateJobInput!): Job!
-  deleteJob(id: DeleteJobInput!): Boolean!
-  applyForJob(jobId: ApplyForJobInput!): Boolean!
-  cancelJobApplication(jobId: CancelJobApplicationInput!): Boolean!
+  deleteJob(input: DeleteJobInput!): Boolean!
+  applyForJob(input: ApplyForJobInput!): Boolean!
+  cancelJobApplication(input: CancelJobApplicationInput!): Boolean!
 }

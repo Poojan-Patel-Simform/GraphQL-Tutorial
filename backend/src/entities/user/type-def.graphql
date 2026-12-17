@@ -12,14 +12,14 @@ type User {
   ownedJobs: [Job!]!
 }
 
-type RegisterInput {
+input RegisterInput {
   name: String!
   password: String!
   email: String!
   role: UserRole!
 }
 
-type LoginInput {
+input LoginInput {
   email: String!
   password: String!
 }
