@@ -8,7 +8,6 @@ import { Field } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import { ROUTES } from '@/constants/routes';
 import { useLoginForm } from '../hooks/use-login-form';
-import { DEMO_ADMIN_EMAIL, DEMO_PASSWORD, DEMO_USER_EMAIL } from '@/lib/mock-db-seed';
 
 export const LoginForm = () => {
   const { form, formError, handleSubmit } = useLoginForm();
@@ -35,9 +34,6 @@ export const LoginForm = () => {
         <Link href={ROUTES.register} className="font-medium text-primary underline">
           Create an account
         </Link>
-      </p>
-      <p className="mt-4 rounded-md bg-muted p-3 text-xs text-muted-foreground">
-        Demo data: admin <code>{DEMO_ADMIN_EMAIL}</code>, user <code>{DEMO_USER_EMAIL}</code>, password <code>{DEMO_PASSWORD}</code>.
       </p>
     </Card>
   );

@@ -6,14 +6,15 @@ import { ROLE, type DbState, type Job } from '@/types/domain';
 import type { JobFilters, JobWithApplicantCount } from '../types';
 import type { JobInput } from '../schemas/job.schema';
 
-export const EMPTY_JOB_FILTERS: JobFilters = { query: '', type: null, isRemote: false };
+export const EMPTY_JOB_FILTERS: JobFilters = { title: '', company: '', location: '', type: null, salary: null };
 
 function matchesFilters(job: Job, filters: JobFilters): boolean {
-  const query = filters.query.trim().toLowerCase();
-  const haystack = `${job.title} ${job.companyName} ${job.location}`.toLowerCase();
-  if (query && !haystack.includes(query)) return false;
+  const includes = (value: string, term: string): boolean => value.toLowerCase().includes(term.trim().toLowerCase());
+  if (!includes(job.title, filters.title)) return false;
+  if (!includes(job.companyName, filters.company)) return false;
+  if (!includes(job.location, filters.location)) return false;
   if (filters.type && job.type !== filters.type) return false;
-  return !filters.isRemote || job.isRemote;
+  return filters.salary === null || job.salary >= filters.salary;
 }
 
 export function listJobs(state: DbState, filters: JobFilters = EMPTY_JOB_FILTERS): Job[] {

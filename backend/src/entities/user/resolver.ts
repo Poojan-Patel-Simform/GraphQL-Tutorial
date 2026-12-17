@@ -110,6 +110,10 @@ const resolvers: Resolvers = {
         role: user.role as UserRole,
       };
     },
+    logout: (root, args, context) => {
+      context.auth.logout();
+      return !context.auth.user;
+    },
   },
 };
 

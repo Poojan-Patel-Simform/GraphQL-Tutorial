@@ -1,9 +1,9 @@
 import type { Application, DbState, Job, StoredUser } from '@/types/domain';
 import { JOB_TYPE, ROLE } from '@/types/domain';
 
-export const DEMO_ADMIN_EMAIL = 'admin@example.com';
-export const DEMO_USER_EMAIL = 'ada@example.com';
-export const DEMO_PASSWORD = 'password123';
+const DEMO_ADMIN_EMAIL = 'admin@example.com';
+const DEMO_USER_EMAIL = 'ada@example.com';
+const DEMO_PASSWORD = 'password123';
 
 const SEED_USERS: StoredUser[] = [
   { id: 'user-admin', name: 'Avery Admin', email: DEMO_ADMIN_EMAIL, password: DEMO_PASSWORD, role: ROLE.ADMIN },

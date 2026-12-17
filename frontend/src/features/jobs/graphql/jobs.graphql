@@ -1,0 +1,40 @@
+fragment Job on Job {
+  id
+  title
+  company {
+    id
+    name
+  }
+  location
+  description
+  type
+  remote
+  salary
+  createdAt
+  updatedAt
+}
+
+query SearchJobs($input: SearchJobsInput) {
+  searchJobs(input: $input) {
+    ...Job
+    isApplied
+  }
+}
+
+mutation CreateJob($input: CreateJobInput!) {
+  createJob(input: $input) {
+    ...Job
+  }
+}
+
+mutation DeleteJob($input: DeleteJobInput!) {
+  deleteJob(input: $input)
+}
+
+mutation ApplyForJob($input: ApplyForJobInput!) {
+  applyForJob(input: $input)
+}
+
+mutation CancelJobApplication($input: CancelJobApplicationInput!) {
+  cancelJobApplication(input: $input)
+}

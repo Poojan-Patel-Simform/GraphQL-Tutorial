@@ -1,0 +1,28 @@
+fragment User on User {
+  id
+  name
+  email
+  role
+}
+
+query User {
+  me {
+    ...User
+  }
+}
+
+mutation Login($input: LoginInput!) {
+  login(input: $input) {
+    ...User
+  }
+}
+
+mutation Register($input: RegisterInput!) {
+  register(input: $input) {
+    ...User
+  }
+}
+
+mutation Logout {
+  logout
+}
